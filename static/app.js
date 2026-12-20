@@ -1567,7 +1567,7 @@ async function viewPost(pid) {
   // redrawing the page would empty the article for a moment and make it jump.
   const redraw = () => { fill(actions, ...actionButtons()); fill(endRate, ...endButtons()); };
   const actionButtons = () => [readButton(p, redraw), laterButton(p, redraw), saveButton(p, redraw), ...rateButtons(p, redraw)];
-  const endButtons = () => ['More like this, or less?', ...rateButtons(p, redraw), h('span', { class: 'fr-end-sep' }), laterButton(p, redraw), saveButton(p, redraw)];
+  const endButtons = () => ['More like this, or less?', laterButton(p, redraw), saveButton(p, redraw), h('span', { class: 'fr-end-sep' }), ...rateButtons(p, redraw)];   // same order as the buttons at the top
   const actions = h('span', {}, ...actionButtons());
   const endRate = h('div', { class: 'fr-end-rate' }, ...endButtons());
   fill(main, 
@@ -1584,7 +1584,7 @@ async function viewPost(pid) {
     h('footer', { class: 'fr-end' },
       endRate,
       h('a', { class: 'fr-end-blog', href: '#/feed/' + p.feed }, avatar(p.feed), h('span', {}, 'More from ', h('strong', {}, feedTitle(p.feed)))),
-      h('a', { class: 'fr-btn', href: '#/home' }, '← Home')),
+      h('a', { class: 'fr-btn', href: '#/home' }, '← Menu')),
   );
   const html = await prefetch(pid);
   if (location.hash !== '#/post/' + pid) return;
