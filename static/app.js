@@ -1822,7 +1822,12 @@ addEventListener('keydown', e => {
     return;
   }
   if (e.key === 'g') { gPending = true; setTimeout(() => gPending = false, 1200); return; }
-  if (e.key === '/') { e.preventDefault(); location.hash = '#/blogs'; }
+  if (e.key === '/') {   // the search box on this page; on a page without one, Blogs' search
+    e.preventDefault();
+    const box = qs('.fr-search');
+    if (box) box.focus();
+    else { location.hash = '#/blogs'; setTimeout(() => qs('.fr-search')?.focus(), 50); }
+  }
   else if (e.key === 'Escape') { if (!pop.hidden) pop.hidden = true; else if (inPost) history.back(); }
   else if (inPost && (e.key === '+' || e.key === '=' || e.key === '-')) {
     qs('.fr-actions .fr-rate.' + (e.key === '-' ? 'down' : 'up'))?.click();   // redraws the buttons only, the page stays put
