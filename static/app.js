@@ -929,7 +929,6 @@ function viewBlogs(query = '', params = null) {
   if (has) render();
   // Opened as "add a blog" (the old Subscriptions address, a blog shared to the app), or no blogs yet: the panel is open.
   if (!has || params?.has('add') || location.hash.startsWith('#/subs')) tools.openAdd(true);
-  else if (!narrowScreen.matches) input.focus();
   tools.after();
 }
 

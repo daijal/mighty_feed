@@ -1076,3 +1076,14 @@ html { overscroll-behavior-y: contain; }   /* our own pull-to-refresh replaces t
    The reading progress line stays on top of the bar. */
 .fr-top { z-index: 35; }
 #fr-progress { z-index: 36; }
+
+/* Search boxes, quieter still: no box, just a faint line under the text, faint words and icon.
+   Typing turns the line the accent colour. */
+.fr-search { border: 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); border-radius: 0;
+  background-color: transparent; padding-left: 1.6rem; background-position: .2rem center; background-size: .8rem;
+  font-size: .85rem; color: var(--ink-2); opacity: .85; }
+.fr-search:hover { border-color: var(--line); opacity: 1; }
+.fr-search:focus { border-color: var(--accent); opacity: 1; }
+.fr-search::placeholder { color: color-mix(in srgb, var(--faint) 75%, transparent); }
+.fr-blogs-search > .fr-btn { font-size: .8rem; color: var(--muted); border-color: color-mix(in srgb, var(--line) 70%, transparent); background: none; }
+.fr-blogs-search > .fr-btn.on { color: var(--accent); border-color: var(--accent); }
