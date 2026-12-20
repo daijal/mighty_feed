@@ -1070,3 +1070,9 @@ html { overscroll-behavior-y: contain; }   /* our own pull-to-refresh replaces t
 .fr-search::-webkit-search-cancel-button { filter: grayscale(1) opacity(.6); }
 .fr-searchbar { margin: 0 0 .9rem; }
 .fr-blogs-search > .fr-btn { height: 2.35rem; padding-block: 0; font-size: .85rem; }
+
+/* The top bar stays above everything in the page as it scrolls under it: a post with its preview
+   open is raised (z-index 30) to cover the posts below, and used to slide over the tabs too.
+   The reading progress line stays on top of the bar. */
+.fr-top { z-index: 35; }
+#fr-progress { z-index: 36; }
